@@ -14,6 +14,10 @@ The docker image pre-setup with git, maven and gpg and a script to trigger a rel
 # Script
 Script name: release.sh
 
+## Credential logging regression test
+
+Run `bash test-maven-servers.sh` with Bash, jq, base64 and GNU envsubst (gettext) installed. The test uses dummy credentials to verify that both JSON and legacy server configuration generate the expected settings without printing credentials to logs.
+
 ## version number
 
 By default, the patch version number will be increased
