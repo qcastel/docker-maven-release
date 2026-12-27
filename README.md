@@ -76,8 +76,8 @@ To verify resource compilation and Windows executable linking with Launch4j 3.50
 ```sh
 curl -fLO https://repo.maven.apache.org/maven2/net/sf/launch4j/launch4j/3.50/launch4j-3.50-workdir-linux64.jar
 docker build -t maven-release:test .
-docker run --rm --entrypoint /bin/sh \\
-    -v "$PWD/test-launch4j.sh:/test-launch4j.sh:ro" \\
-    -v "$PWD/launch4j-3.50-workdir-linux64.jar:/launch4j.jar:ro" \\
+docker run --rm --entrypoint /bin/sh \
+    -v "$PWD/test-launch4j.sh:/test-launch4j.sh:ro" \
+    -v "$PWD/launch4j-3.50-workdir-linux64.jar:/launch4j.jar:ro" \
     maven-release:test /test-launch4j.sh /launch4j.jar
 ```
