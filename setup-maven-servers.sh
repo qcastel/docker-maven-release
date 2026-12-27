@@ -33,8 +33,6 @@ done
 
 export MAVEN_SERVERS_XML="$MAVEN_SERVERS_XML"
 
-echo "The following servers section that is going to be replace in the settings.xml:\n $MAVEN_SERVERS_XML"
-
+# Never log the rendered server XML or settings file: they contain credentials.
 echo "Replacing maven servers in template ${SETTINGS_SERVER_TEMPLATE_FILE} to ${SETTINGS_TEMPLATE_FILE}"
 envsubst < ${SETTINGS_TEMPLATE_FILE} > ${SETTINGS_FILE}
-cat ${SETTINGS_FILE}
