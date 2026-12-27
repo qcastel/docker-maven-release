@@ -9,7 +9,8 @@ RUN apk --update add openjdk25 --repository=http://dl-cdn.alpinelinux.org/alpine
 RUN apk add bash gettext
 # Vaadin needs node
 RUN apk add --update nodejs npm
-RUN apk --no-cache add libc6-compat
+# Native Maven tools such as Launch4j's windres and ld need the glibc loader and zlib.
+RUN apk --no-cache add gcompat zlib
 
 COPY ./add-ssh-key.sh /usr/local/bin
 COPY ./setup-maven-servers.sh /usr/local/bin
