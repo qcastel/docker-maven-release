@@ -14,6 +14,18 @@ The docker image pre-setup with git, maven and gpg and a script to trigger a rel
 # Script
 Script name: release.sh
 
+## SSH host verification
+
+By default, the three built-in public Git providers are verified against their officially published RSA, ECDSA and Ed25519 host keys:
+
+- [GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) (`github.com`)
+- [GitLab](https://docs.gitlab.com/user/gitlab_com/#ssh-known_hosts-entries) (`gitlab.com`)
+- [Bitbucket](https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/) (`bitbucket.org`)
+
+Each provider's keys are written to its own `<provider>_known_hosts` file in `SSH_ROOT_FOLDER`. SSH rejects mismatched or unknown host keys. If a provider rotates its keys, update the pins from its official source. The pins cover the default SSH endpoints and the three algorithms supported by existing OpenSSH clients.
+
+The existing host-key behavior for custom extra hosts is unchanged. Setting `SSH_IGNORE_DEFAULT_HOSTS` skips default host setup, unless a built-in provider is explicitly selected with `SSH_EXTRA_KNOWN_HOST`; that provider's pinned keys are still used.
+
 ## version number
 
 By default, the patch version number will be increased
@@ -30,8 +42,8 @@ The script is expecting some environment variables:
 
 - SSH_PRIVATE_KEY: SSH private key base64 encoded.
 - SSH_ROOT_FOLDER: by default `${SSH_ROOT_FOLDER}`
-- SSH_IGNORE_DEFAULT_HOSTS: Doesn't add github.com, gitlab.com and bitbucket.org to .ssh/known_hosts
-- SSH_EXTRA_KNOWN_HOST: Add an extra hostname you need to get added to .ssh/known_hosts
+- SSH_IGNORE_DEFAULT_HOSTS: Skip the default SSH host setup for github.com, gitlab.com and bitbucket.org.
+- SSH_EXTRA_KNOWN_HOST: Add an extra SSH hostname. Explicitly selecting a built-in provider still enables its pinned host keys.
 - SSH_PASSPHRASE: SSH passphrase
 
 - MAVEN_REPO_SERVER_ID: !!DEPRECATED: Use MAVEN_SERVERS instead!! Maven server repository id to push the artifacts to
