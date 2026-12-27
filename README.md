@@ -14,6 +14,12 @@ The docker image pre-setup with git, maven and gpg and a script to trigger a rel
 # Script
 Script name: release.sh
 
+## SSH host verification
+
+By default, github.com is verified against the RSA, ECDSA and Ed25519 host keys from [GitHub's published SSH key fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints). The keys are written to `github_known_hosts` in `SSH_ROOT_FOLDER`, and SSH rejects mismatched or unknown GitHub host keys. If GitHub rotates its host keys, the pinned keys must be updated from that official source.
+
+The existing host-key behavior for GitLab, Bitbucket and other extra hosts is unchanged. Setting `SSH_IGNORE_DEFAULT_HOSTS` skips default host setup, unless github.com is explicitly selected with `SSH_EXTRA_KNOWN_HOST`.
+
 ## version number
 
 By default, the patch version number will be increased
@@ -30,8 +36,8 @@ The script is expecting some environment variables:
 
 - SSH_PRIVATE_KEY: SSH private key base64 encoded.
 - SSH_ROOT_FOLDER: by default `${SSH_ROOT_FOLDER}`
-- SSH_IGNORE_DEFAULT_HOSTS: Doesn't add github.com, gitlab.com and bitbucket.org to .ssh/known_hosts
-- SSH_EXTRA_KNOWN_HOST: Add an extra hostname you need to get added to .ssh/known_hosts
+- SSH_IGNORE_DEFAULT_HOSTS: Skip the default SSH host setup for github.com, gitlab.com and bitbucket.org.
+- SSH_EXTRA_KNOWN_HOST: Add an extra SSH hostname. Explicitly selecting github.com still enables its pinned host keys.
 - SSH_PASSPHRASE: SSH passphrase
 
 - MAVEN_REPO_SERVER_ID: !!DEPRECATED: Use MAVEN_SERVERS instead!! Maven server repository id to push the artifacts to
